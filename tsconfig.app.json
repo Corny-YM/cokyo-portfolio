@@ -22,7 +22,13 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    /* Alias configuration */
+    "baseUrl": ".", // Đặt thư mục gốc của dự án làm baseUrl
+    "paths": {
+      "@/*": ["src/*"] // Alias @/ trỏ đến src/*
+    }
   },
   "include": ["src"]
 }
