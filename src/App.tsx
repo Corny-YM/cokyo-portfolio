@@ -1,35 +1,48 @@
-import { useState } from "react";
+// import Portfolio from "./components/Portfolio";
+import { useTokyo } from "./hooks/useTokyo";
+import About from "./components/About";
+import Contact from "./components/Contact";
+import Header from "./components/Header";
+import HeaderMobile from "./components/HeaderMobile";
+import Home from "./components/Home";
+import Modal from "./components/Modal";
+import Projects from "./components/Projects";
 
-import ReactLogo from "@/assets/icons/react.svg?react";
-import ViteLogo from "@/assets/icons/vite.svg";
-
-function App() {
-  const [count, setCount] = useState(0);
+const App = () => {
+  useTokyo();
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={ViteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <ReactLogo width={36} height={32} />
-        </a>
+      {/* PRELOADER */}
+      <div id="preloader">
+        <div className="loader_line"></div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
+
+      <div
+        className="tokyo_tm_all_wrap"
+        data-magic-cursor=""
+        data-color="white"
+      >
+        <HeaderMobile />
+        <Header />
+        <div className="rightpart">
+          <div className="rightpart_in">
+            <Home />
+            <About />
+            {/* <Portfolio /> */}
+            <Projects />
+            <Contact />
+          </div>
+        </div>
+
+        {/* CURSOR */}
+        <div className="mouse-cursor cursor-outer"></div>
+        <div className="mouse-cursor cursor-inner"></div>
+
+        <Modal />
       </div>
-      <p className="read-the-docs font-bold">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   );
-}
+};
 
 export default App;

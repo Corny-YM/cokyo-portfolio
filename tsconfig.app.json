@@ -25,10 +25,13 @@
     "noUncheckedSideEffectImports": true,
 
     /* Alias configuration */
-    "baseUrl": ".", // Đặt thư mục gốc của dự án làm baseUrl
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"] // Alias @/ trỏ đến src/*
-    }
+      "@/*": ["src/*"]
+    },
+
+    /* 👇 thêm dòng này */
+    "typeRoots": ["./node_modules/@types", "./src/types"]
   },
-  "include": ["src"]
+  "include": ["src", "public/js"]
 }
