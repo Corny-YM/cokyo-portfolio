@@ -5,7 +5,6 @@ function animateCount(el: HTMLElement, to: number) {
   const duration = 1500;
   const start = performance.now();
   const from = 0;
-  const decimals = el.textContent?.includes("K") ? 0 : 0;
   const step = (t: number) => {
     const progress = Math.min((t - start) / duration, 1);
     const value = Math.floor(progress * (to - from) + from);

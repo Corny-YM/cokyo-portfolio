@@ -27,7 +27,7 @@ export function usePortfolios() {
           document.addEventListener("mousemove", onMove);
           (it as any)._onMove = onMove;
         });
-        it.addEventListener("mouseleave", (ev) => {
+        it.addEventListener("mouseleave", () => {
           titlesEl.classList.remove("visible");
           const onMove = (it as any)._onMove;
           if (onMove) document.removeEventListener("mousemove", onMove);

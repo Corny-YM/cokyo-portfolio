@@ -1,10 +1,4 @@
-import {
-  FILES,
-  IMAGES,
-  INFORMATION,
-  INFORMATION_LIST,
-  SOCIAL_MEDIA,
-} from "@/const/data";
+import { FILES, IMAGES, INFORMATION, INFORMATION_LIST } from "@/const/data";
 
 const About = () => {
   return (
