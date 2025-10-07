@@ -7,7 +7,7 @@ export function useCursor() {
     const outer = document.querySelector<HTMLElement>(".cursor-outer");
     if (!inner || !outer) return;
 
-    let visible = true;
+    // let visible = true;
     const onMove = (e: MouseEvent) => {
       outer.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
       inner.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
@@ -36,7 +36,7 @@ export function useCursor() {
         el.removeEventListener("mouseenter", onEnter);
         el.removeEventListener("mouseleave", onLeave);
       });
-      visible = false;
+      // visible = false;
     };
   }, []);
 }
