@@ -12,12 +12,17 @@ import CornyChatProjectImg from "@/assets/imgs/projects/corny_chat.jpg";
 import AecomProjectImg from "@/assets/imgs/projects/aecom.png";
 import DoghomeProjectImg from "@/assets/imgs/projects/doghome.png";
 import J2wineProjectImg from "@/assets/imgs/projects/j2wine.png";
+import ResumePDF from "@/assets/cv.pdf";
 
 import GithubIcon from "@/assets/icons/logo-github.svg?react";
 import FacebookIcon from "@/assets/icons/logo-facebook.svg?react";
 import InstagramIcon from "@/assets/icons/logo-instagram.svg?react";
 import YoutubeIcon from "@/assets/icons/logo-youtube.svg?react";
 import LogoIcon from "@/assets/icons/logo.svg?react";
+
+export const FILES = {
+  ResumePDF,
+};
 
 export const IMAGES = {
   PortfolioImg01,

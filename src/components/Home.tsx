@@ -13,10 +13,12 @@ const Home = () => {
                 style={{ backgroundImage: `url(${IMAGES.PortfolioImg01})` }}
               ></div>
             </div>
+
             <div className="details">
               <h3 className="name">{INFORMATION.name}</h3>
               <p className="job">{INFORMATION.job}</p>
-              <div className="social">
+
+              <div className="social mb-[16px]">
                 <ul>
                   {LIST_SOCIAL_MEDIA.map(({ id, url, Icon }) => (
                     <li key={id}>
