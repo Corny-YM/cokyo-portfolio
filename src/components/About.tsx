@@ -1,4 +1,5 @@
 import {
+  FILES,
   IMAGES,
   INFORMATION,
   INFORMATION_LIST,
@@ -23,11 +24,17 @@ const About = () => {
             <div className="description_inner">
               <div className="left">
                 <p>{INFORMATION.description}</p>
+
                 <div className="tokyo_tm_button">
+                  <a href={FILES.ResumePDF} rel="noreferrer" target="_blank">
+                    View Resume
+                  </a>
+                </div>
+                {/* <div className="tokyo_tm_button">
                   <a href={SOCIAL_MEDIA.github.url} target="_blank">
                     Learn More
                   </a>
-                </div>
+                </div> */}
               </div>
               <div className="right">
                 <ul>
