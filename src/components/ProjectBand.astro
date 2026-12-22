@@ -56,7 +56,11 @@ const kindLabel = kind === 'client' ? 'Client project' : 'Personal project';
         <StackList stack={stack} compact />
       )}
       <div class="mt-2">
-        <LinkRow project={project} caseStudyHref={detail ? undefined : `/projects/${project.id}`} />
+        <LinkRow
+          project={project}
+          caseStudyHref={detail ? undefined : `/projects/${project.id}`}
+          showCompanion={!detail}
+        />
       </div>
     </div>
     {cover && (
