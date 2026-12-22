@@ -329,6 +329,7 @@
   gap: 1.25rem;
   background: var(--color-ink);
   color: var(--color-brand);
+  pointer-events: none;
   animation: preloader-out 300ms ease-in 650ms forwards;
 }
 
@@ -357,6 +358,27 @@
 @keyframes preloader-out {
   to {
     opacity: 0;
-    visibility: hidden;
   }
+}
+
+/* Vầng sáng bằng gradient: rẻ hơn nhiều so với filter blur khi vẽ */
+.glow-brand,
+.glow-sage {
+  border-radius: 9999px;
+}
+
+.glow-brand {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-brand) 28%, transparent),
+    transparent
+  );
+}
+
+.glow-sage {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-sage) 16%, transparent),
+    transparent
+  );
 }
