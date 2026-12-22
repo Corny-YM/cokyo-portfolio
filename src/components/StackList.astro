@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Props = {
+  stack: CollectionEntry<'projects'>['data']['stack'];
+  // Gọn: chỉ lấy công nghệ đầu tiên của mỗi nhóm, dùng ở trang chủ
+  compact?: boolean;
+};
+
+const { stack, compact = false } = Astro.props;
+const main = stack.flatMap((group) => group.items.slice(0, 1));
+---
+
+{compact ? (
+  <p class="text-sm font-semibold opacity-85">
+    <span class="sr-only">Main technologies: </span>
+    {main.join(' · ')}
+  </p>
+) : (
+  <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+    {stack.map((group) => (
+      <div>
+        <dt class="text-sm font-semibold tracking-wide text-brand uppercase">{group.group}</dt>
+        <dd class="mt-2">{group.items.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+)}
