@@ -1,0 +1,23 @@
+---
+import ProjectBand from '@/components/ProjectBand.astro';
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/projects';
+
+const projects = await getProjects();
+---
+
+<BaseLayout description={site.intro}>
+  <div class="mx-auto max-w-page px-5 pt-10 pb-14 md:px-8 md:pt-20 md:pb-24">
+    <p class="text-sm font-semibold tracking-wide text-brand uppercase">{site.title}</p>
+    <h1 class="mt-4 max-w-[14ch] text-hero font-bold tracking-tight">
+      {`${site.name} ${site.headline}`}
+    </h1>
+  </div>
+
+  <div id="projects">
+    {projects.map((project, index) => (
+      <ProjectBand project={project} eager={index === 0} />
+    ))}
+  </div>
+</BaseLayout>
