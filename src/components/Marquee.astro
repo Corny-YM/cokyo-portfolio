@@ -1,0 +1,40 @@
+---
+type Props = {
+  label: string;
+  items: string[];
+};
+
+const { label, items } = Astro.props;
+// Hai bản giống nhau nối đuôi để chạy vòng liền mạch, bản thứ hai ẩn với trình đọc màn hình
+const copies = [false, true];
+---
+
+<section
+  aria-label={label}
+  class="group relative flex overflow-hidden border-y border-sage/15 py-5"
+>
+  <!-- Mờ hai mép bằng lớp phủ tĩnh, không dùng mask-image vì phải vẽ lại mỗi khung hình -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-ink to-transparent md:w-32"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-ink to-transparent md:w-32"
+  ></div>
+  {copies.map((hidden) => (
+    <ul
+      aria-hidden={hidden ? 'true' : undefined}
+      class="flex shrink-0 animate-marquee items-center gap-8 pr-8 group-hover:[animation-play-state:paused]"
+    >
+      {items.map((item) => (
+        <li class="flex items-center gap-8 font-display text-xl font-semibold whitespace-nowrap text-sage md:text-2xl">
+          {item}
+          <span aria-hidden="true" class="text-brand">
+            ✦
+          </span>
+        </li>
+      ))}
+    </ul>
+  ))}
+</section>

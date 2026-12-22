@@ -8,32 +8,47 @@ import { readableOn } from '@/lib/color';
 
 type Props = {
   project: CollectionEntry<'projects'>;
+  // Số thứ tự hiện lớn ở nền dải, chỉ dùng ở trang chủ
+  index?: number;
   // Trang chi tiết: tên là h1, hiện thời gian và vai trò, không có nút case study
   detail?: boolean;
   // Ảnh của dải đầu tiên có thể nằm trong màn hình đầu, tải ngay
   eager?: boolean;
 };
 
-const { project, detail = false, eager = false } = Astro.props;
+const { project, index, detail = false, eager = false } = Astro.props;
 const { title, summary, period, role, kind, color, stack, cover } = project.data;
 const Heading = detail ? 'h1' : 'h2';
 const kindLabel = kind === 'client' ? 'Client project' : 'Personal project';
+const number = index === undefined ? undefined : String(index + 1).padStart(2, '0');
+// Trang chi tiết: dải nằm ngay màn hình đầu nên không hiện dần (tránh chậm LCP)
+const reveal = detail ? {} : { 'data-reveal': '' };
 ---
 
 <section
   data-band
   aria-labelledby={`band-${project.id}`}
-  class="bg-(--band-bg) text-(--band-fg)"
+  class="group relative isolate scroll-mt-20 overflow-hidden bg-(--band-bg) text-(--band-fg)"
   style={{ '--band-bg': color, '--band-fg': readableOn(color) }}
 >
+  <div aria-hidden="true" class="band-shine pointer-events-none absolute inset-0 -z-10"></div>
+  {number && (
+    <span
+      aria-hidden="true"
+      class="band-number pointer-events-none absolute top-4 right-4 -z-10 font-display text-[clamp(7rem,22vw,17rem)] leading-none font-bold transition-transform duration-700 group-hover:-translate-x-4 md:top-6 md:right-8"
+    >
+      {number}
+    </span>
+  )}
   <div
     class:list={[
-      'mx-auto grid max-w-page gap-10 px-5 pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 md:px-8 md:pt-16',
-      cover ? 'pb-0' : 'pb-12 md:pb-16',
+      'mx-auto grid max-w-page gap-10 px-5 pt-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 md:px-8 md:pt-20',
+      cover ? 'pb-0' : 'pb-14 md:pb-20',
     ]}
   >
-    <div class:list={['flex flex-col gap-5', cover && 'md:pb-16']}>
-      <p class="text-sm font-semibold tracking-wide uppercase opacity-85">
+    <div class:list={['flex flex-col gap-5', cover && 'md:pb-20']} {...reveal}>
+      <p class="flex items-center gap-3 text-sm font-semibold tracking-wide uppercase opacity-85">
+        <span aria-hidden="true" class="h-px w-8 bg-current"></span>
         {kindLabel}
         {!detail && ` · ${period}`}
       </p>
@@ -64,17 +79,23 @@ const kindLabel = kind === 'client' ? 'Client project' : 'Personal project';
       </div>
     </div>
     {cover && (
-      <div class="self-end justify-self-center md:justify-self-end">
-        <Picture
-          src={cover.src}
-          alt={cover.alt}
-          formats={['avif']}
-          fallbackFormat="webp"
-          widths={[300, 450, 600, 780]}
-          sizes="(min-width: 768px) 300px, min(80vw, 22rem)"
-          loading={eager ? 'eager' : 'lazy'}
-          class="aspect-[3/4] w-[min(80vw,22rem)] rounded-t-[1.75rem] object-cover object-top shadow-2xl md:w-[300px]"
-        />
+      <div
+        class="self-end justify-self-center md:justify-self-end"
+        style="--reveal-delay: 150ms"
+        {...reveal}
+      >
+        <div class="translate-y-6 rotate-[4deg] transition duration-700 ease-out group-hover:translate-y-0 group-hover:rotate-0">
+          <Picture
+            src={cover.src}
+            alt={cover.alt}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[300, 450, 600, 780]}
+            sizes="(min-width: 768px) 300px, min(80vw, 22rem)"
+            loading={eager ? 'eager' : 'lazy'}
+            class="aspect-[3/4] w-[min(80vw,22rem)] rounded-t-[2rem] object-cover object-top shadow-[0_24px_48px_-24px_var(--band-fg)] ring-8 ring-(--band-fg)/10 md:w-[300px]"
+          />
+        </div>
       </div>
     )}
   </div>

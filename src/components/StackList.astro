@@ -9,19 +9,27 @@ type Props = {
 
 const { stack, compact = false } = Astro.props;
 const main = stack.flatMap((group) => group.items.slice(0, 1));
+const chip = 'rounded-full border px-3 py-1 text-sm font-semibold';
 ---
 
 {compact ? (
-  <p class="text-sm font-semibold opacity-85">
-    <span class="sr-only">Main technologies: </span>
-    {main.join(' · ')}
-  </p>
+  <ul class="flex flex-wrap gap-2" aria-label="Main technologies">
+    {main.map((item) => (
+      <li class={`${chip} border-current/30`}>{item}</li>
+    ))}
+  </ul>
 ) : (
-  <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+  <dl class="grid gap-4 sm:grid-cols-2">
     {stack.map((group) => (
-      <div>
+      <div class="rounded-3xl border border-sage/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/60">
         <dt class="text-sm font-semibold tracking-wide text-brand uppercase">{group.group}</dt>
-        <dd class="mt-2">{group.items.join(', ')}</dd>
+        <dd class="mt-4">
+          <ul class="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class={`${chip} border-sage/30`}>{item}</li>
+            ))}
+          </ul>
+        </dd>
       </div>
     ))}
   </dl>
