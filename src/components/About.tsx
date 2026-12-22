@@ -1,4 +1,4 @@
-import { FILES, IMAGES, INFORMATION, INFORMATION_LIST } from "@/const/data";
+import { IMAGES, INFORMATION, INFORMATION_LIST } from "@/const/data";
 
 const About = () => {
   return (
@@ -19,11 +19,6 @@ const About = () => {
               <div className="left">
                 <p>{INFORMATION.description}</p>
 
-                <div className="tokyo_tm_button">
-                  <a href={FILES.ResumePDF} rel="noreferrer" target="_blank">
-                    View Resume
-                  </a>
-                </div>
                 {/* <div className="tokyo_tm_button">
                   <a href={SOCIAL_MEDIA.github.url} target="_blank">
                     Learn More
