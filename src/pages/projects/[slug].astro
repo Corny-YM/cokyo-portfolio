@@ -1,0 +1,77 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+
+import ProjectBand from '@/components/ProjectBand.astro';
+import StackList from '@/components/StackList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/projects';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  // Dự án cuối nối về dự án đầu
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project, next } = Astro.props;
+const { title, summary, stack, companion } = project.data;
+const { Content } = await render(project);
+const sectionHeading = 'text-sm font-semibold tracking-wide text-sage uppercase';
+---
+
+<BaseLayout title={title} description={summary}>
+  <ProjectBand project={project} detail eager />
+
+  <div class="mx-auto flex max-w-page flex-col gap-16 px-5 py-14 md:px-8 md:py-20">
+    <section aria-labelledby="stack">
+      <h2 id="stack" class={sectionHeading}>
+        Built with
+      </h2>
+      <div class="mt-6">
+        <StackList stack={stack} />
+      </div>
+    </section>
+
+    {companion && (
+      <section
+        aria-labelledby="companion"
+        class="max-w-prose rounded-3xl border border-sage/30 p-6 md:p-8"
+      >
+        <h2 id="companion" class={sectionHeading}>
+          Companion site
+        </h2>
+        <p class="mt-4 text-lg">{companion.description}</p>
+        <p class="mt-3 text-sage">
+          A separate product from the app. Built with {companion.stack.join(', ')}.
+        </p>
+        <a
+          href={companion.url}
+          class="mt-6 inline-flex min-h-11 items-center rounded-full border-2 border-brand px-5 font-semibold text-brand underline-offset-4 hover:underline"
+        >
+          {companion.label}
+        </a>
+      </section>
+    )}
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    {next && next.id !== project.id && (
+      <nav aria-label="Next project" class="border-t border-sage/30 pt-8">
+        <a
+          href={`/projects/${next.id}`}
+          class="group inline-flex min-h-11 flex-col justify-center gap-1"
+        >
+          <span class="text-sm text-sage">Next project</span>
+          <span class="link-underline font-display text-3xl font-bold text-brand">
+            {next.data.title} →
+          </span>
+        </a>
+      </nav>
+    )}
+  </div>
+</BaseLayout>

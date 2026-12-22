@@ -5,9 +5,11 @@ type Props = {
   project: CollectionEntry<'projects'>;
   // Có thì nút chính là "Read the case study", các link của dự án thành nút phụ
   caseStudyHref?: string | undefined;
+  // Trang chi tiết có mục riêng cho trang đi kèm nên tắt ở đây
+  showCompanion?: boolean;
 };
 
-const { project, caseStudyHref } = Astro.props;
+const { project, caseStudyHref, showCompanion = true } = Astro.props;
 const { title, links, companion } = project.data;
 
 const base =
@@ -33,7 +35,7 @@ const outline = `${base} border-2 border-current`;
       </li>
     ))}
   </ul>
-  {companion && (
+  {showCompanion && companion && (
     <p class="text-sm">
       <a
         class="link-underline inline-flex min-h-11 items-center font-semibold"
