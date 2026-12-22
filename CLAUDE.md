@@ -46,18 +46,19 @@ Khi viết nội dung dự án:
 | Trường dữ liệu của dự án | `src/content.config.ts`, và `_template` trong cùng thay đổi |
 | Màu, font, cỡ chữ | `@theme` trong `src/styles/global.css` |
 | Thẻ `<head>`, header, footer | `src/layouts/BaseLayout.astro` |
+| Con trỏ, hiện dần khi cuộn | `src/scripts/effects.ts`, CSS đi kèm trong `src/styles/global.css` |
 
 ## Quy tắc
 
 - Tên biến tiếng Anh, comment tiếng Việt, chữ trên trang tiếng Anh.
 - Cấm `any` và `as` để né lỗi kiểu. Dữ liệu dự án lấy qua `getProjects()`, không gọi `getCollection` trực tiếp.
-- Không thêm JS phía trình duyệt. Thật sự cần thì nêu lý do và hỏi trước.
+- JS phía trình duyệt chỉ dành cho hiệu ứng: `src/scripts/effects.ts` và một script nhỏ trong `<head>`. Trang phải đọc được đầy đủ khi JS tắt. Thêm JS khác thì nêu lý do và hỏi trước.
 - Không thêm dependency khi chưa hỏi.
 - Màu chữ trên dải dự án lấy từ `readableOn()`, không ghi tay.
 - Dùng token trong `@theme`, không viết mã màu trong component. Màu dự án nằm trong `index.md`.
 - Ảnh bìa qua `<Picture>` với `formats={['avif']}` và `fallbackFormat="webp"`. Ảnh phải có `alt` mô tả nội dung.
 - Mỗi trang đúng một `h1`. Vùng bấm cao ít nhất 44px. Focus luôn nhìn thấy.
-- Không preloader, không con trỏ giả, không hiệu ứng hiện dần khi cuộn.
+- Hiệu ứng (con trỏ, hiện dần khi cuộn, preloader, hover) tắt khi `prefers-reduced-motion`. Con trỏ chỉ chạy khi `pointer: fine`. Preloader chỉ hiện lần đầu mỗi phiên, dưới 1 giây. Không gắn `data-reveal` vào `h1` trang chủ vì làm chậm LCP.
 
 ## Git
 

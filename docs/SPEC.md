@@ -56,7 +56,8 @@ Cần Node từ 22.23.4 (Astro 7 yêu cầu).
    ├─ config/site.ts             # tên, chức danh, email, link: nơi duy nhất
    ├─ lib/{projects.ts, color.ts}
    ├─ layouts/BaseLayout.astro   # <head>, header, footer
-   ├─ components/{ProjectBand, StackList, LinkRow}.astro
+   ├─ components/{ProjectBand, StackList, LinkRow, Marquee}.astro
+   ├─ scripts/effects.ts         # con trỏ, hiện dần khi cuộn
    ├─ pages/{index.astro, 404.astro, projects/[slug].astro}
    └─ styles/global.css
 ```
@@ -279,7 +280,7 @@ draft: true # đổi thành false khi muốn đăng
 
 ## 7. Giao diện
 
-**Ý chính: mỗi dự án là một dải màu tràn ngang mang màu của chính nó.** Vì vậy dự án không có ảnh vẫn nổi bật, và thêm dự án chỉ cần chọn một màu. Phần còn lại của trang giữ thật yên.
+**Ý chính: mỗi dự án là một dải màu tràn ngang mang màu của chính nó.** Vì vậy dự án không có ảnh vẫn nổi bật, và thêm dự án chỉ cần chọn một màu. Trang có chuyển động vừa phải để không nhàm (xem quy tắc bên dưới), nhưng nội dung luôn đọc được khi tắt JS hoặc bật giảm chuyển động.
 
 ```
 Điện thoại                      Máy tính
@@ -319,7 +320,7 @@ Cả hai font có đủ dấu tiếng Việt, cài qua `@fontsource`, không g�
 - Tiêu đề trang chủ `clamp(2.5rem, 8vw, 5.5rem)`, tên dự án `clamp(2.25rem, 6vw, 4.5rem)`, chữ thường 1.0625rem.
 - Không có ảnh thì dải màu chỉ có chữ. Không chèn ảnh giữ chỗ.
 - Nút và link cao ít nhất 44px. Focus luôn nhìn thấy.
-- Chỉ có một chuyển động: gạch chân khi trỏ vào link. Không preloader, không con trỏ giả, không hiện dần khi cuộn.
+- Hiệu ứng: con trỏ tuỳ chỉnh (chấm và vòng, chỉ trên máy có chuột), hiện dần khi cuộn, hover nâng và nghiêng ảnh, dải chữ chạy công nghệ, preloader ngắn lần đầu mỗi phiên. Tất cả tắt khi `prefers-reduced-motion`.
 
 **Trang chi tiết dự án**, theo thứ tự: dải màu (tên, tóm tắt, thời gian, vai trò, link), công nghệ theo nhóm, trang đi kèm nếu có, nội dung Markdown, link sang dự án kế.
 
@@ -330,7 +331,7 @@ Cả hai font có đủ dấu tiếng Việt, cài qua `@fontsource`, không g�
 - Mỗi trang có `title`, `description` (lấy từ `summary`), canonical, Open Graph. Một ảnh `og.png` 1200×630 dùng chung.
 - Có `sitemap`, `robots.txt`, trang 404.
 - Ảnh bìa dùng `<Picture formats={['avif']} fallbackFormat="webp">` kèm `widths` và `sizes`. Không đặt `fallbackFormat` thì Astro sinh PNG nặng hơn nhiều lần. Ảnh nằm trong Markdown thì Astro tự nén.
-- Đích: Lighthouse trên điện thoại từ 95 điểm ở cả bốn mục, trang chủ không tải file JS nào.
+- Đích: Lighthouse trên điện thoại từ 95 điểm ở cả bốn mục. JS chỉ cho hiệu ứng, tổng dưới 3 KB.
 - Không tràn ngang ở 360, 390, 768 và 1280px. Mỗi trang có đúng một `h1`.
 
 ## 9. CV: việc cần làm trước
@@ -461,6 +462,7 @@ jobs:
 - ShuttleClub: "2026 – present", "Creator and developer".
 - Chức danh: Web developer.
 - Email: `corny15082002@gmail.com`, dùng cho cả trang web và CV.
+- Giao diện (22/12/2026, sau bản đầu): giữ dải màu nhưng sinh động hơn, thêm con trỏ tuỳ chỉnh, hiện dần khi cuộn, hover, preloader. Không có ảnh chân dung, dùng chữ lồng "TA".
 
 ## 12. Ý tưởng để sau
 
