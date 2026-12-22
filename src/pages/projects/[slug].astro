@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import ProjectBand from '@/components/ProjectBand.astro';
 import StackList from '@/components/StackList.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { readableOn } from '@/lib/color';
 import { getProjects } from '@/lib/projects';
 
 export const getStaticPaths = (async () => {
@@ -19,14 +20,14 @@ export const getStaticPaths = (async () => {
 const { project, next } = Astro.props;
 const { title, summary, stack, companion } = project.data;
 const { Content } = await render(project);
-const sectionHeading = 'text-sm font-semibold tracking-wide text-sage uppercase';
+const sectionHeading = 'text-sm font-semibold tracking-wide text-brand uppercase';
 ---
 
 <BaseLayout title={title} description={summary}>
   <ProjectBand project={project} detail eager />
 
-  <div class="mx-auto flex max-w-page flex-col gap-16 px-5 py-14 md:px-8 md:py-20">
-    <section aria-labelledby="stack">
+  <div class="mx-auto flex max-w-page flex-col gap-20 px-5 py-16 md:px-8 md:py-24">
+    <section aria-labelledby="stack" data-reveal>
       <h2 id="stack" class={sectionHeading}>
         Built with
       </h2>
@@ -38,8 +39,13 @@ const sectionHeading = 'text-sm font-semibold tracking-wide text-sage uppercase'
     {companion && (
       <section
         aria-labelledby="companion"
-        class="max-w-prose rounded-3xl border border-sage/30 p-6 md:p-8"
+        data-reveal
+        class="group relative isolate max-w-prose overflow-hidden rounded-3xl border border-sage/25 p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/60 md:p-8"
       >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-24 -right-24 -z-10 size-64 rounded-full bg-brand/15 blur-3xl transition-opacity duration-500"
+        />
         <h2 id="companion" class={sectionHeading}>
           Companion site
         </h2>
@@ -49,27 +55,39 @@ const sectionHeading = 'text-sm font-semibold tracking-wide text-sage uppercase'
         </p>
         <a
           href={companion.url}
-          class="mt-6 inline-flex min-h-11 items-center rounded-full border-2 border-brand px-5 font-semibold text-brand underline-offset-4 hover:underline"
+          class="btn mt-6 border-2 border-brand text-brand [--glow:var(--color-brand)]"
         >
-          {companion.label}
+          {companion.label}{' '}
+          <span aria-hidden="true" class="btn-arrow">
+            ↗
+          </span>
         </a>
       </section>
     )}
 
-    <article class="prose">
+    <article class="prose" data-reveal>
       <Content />
     </article>
 
     {next && next.id !== project.id && (
-      <nav aria-label="Next project" class="border-t border-sage/30 pt-8">
+      <nav aria-label="Next project" data-reveal>
         <a
           href={`/projects/${next.id}`}
-          class="group inline-flex min-h-11 flex-col justify-center gap-1"
+          class="group relative isolate flex min-h-11 flex-col gap-2 overflow-hidden rounded-3xl bg-(--band-bg) p-8 text-(--band-fg) transition duration-300 hover:-translate-y-1 md:p-12"
+          style={{ '--band-bg': next.data.color, '--band-fg': readableOn(next.data.color) }}
         >
-          <span class="text-sm text-sage">Next project</span>
-          <span class="link-underline font-display text-3xl font-bold text-brand">
-            {next.data.title} →
+          <span aria-hidden="true" class="band-shine absolute inset-0 -z-10" />
+          <span class="text-sm font-semibold tracking-wide uppercase opacity-85">Next project</span>
+          <span class="flex items-center gap-4 font-display text-[clamp(2rem,6vw,3.5rem)] leading-none font-bold">
+            {next.data.title}
+            <span
+              aria-hidden="true"
+              class="btn-arrow transition-transform group-hover:translate-x-2"
+            >
+              →
+            </span>
           </span>
+          <span class="max-w-prose opacity-85">{next.data.summary}</span>
         </a>
       </nav>
     )}

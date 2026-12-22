@@ -3,15 +3,24 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" description="This page does not exist." noindex>
-  <div class="mx-auto max-w-page px-5 pt-10 pb-14 md:px-8 md:pt-20">
-    <p class="text-sm font-semibold tracking-wide text-brand uppercase">404</p>
-    <h1 class="mt-4 text-hero font-bold tracking-tight">Page not found.</h1>
-    <p class="mt-6 max-w-prose text-sage">The link may be old or mistyped.</p>
-    <a
-      href="/"
-      class="mt-8 inline-flex min-h-11 items-center rounded-full bg-brand px-5 font-semibold text-ink underline-offset-4 hover:underline"
+  <section class="relative isolate overflow-hidden">
+    <div aria-hidden="true" class="bg-dots pointer-events-none absolute inset-0 -z-10"></div>
+    <span
+      aria-hidden="true"
+      class="band-number pointer-events-none absolute -right-4 bottom-0 -z-10 font-display text-[clamp(9rem,35vw,24rem)] leading-none font-bold text-brand"
     >
-      Back to the home page
-    </a>
-  </div>
+      404
+    </span>
+    <div class="mx-auto max-w-page px-5 pt-12 pb-20 md:px-8 md:pt-24">
+      <p class="text-sm font-semibold tracking-wide text-brand uppercase">Error 404</p>
+      <h1 class="mt-4 text-hero font-bold tracking-tight">Page not found.</h1>
+      <p class="mt-6 max-w-prose text-sage">The link may be old or mistyped.</p>
+      <a class="btn mt-8 bg-brand text-ink [--glow:var(--color-brand)]" href="/">
+        <span aria-hidden="true" class="btn-arrow">
+          ←
+        </span>{' '}
+        Back to the home page
+      </a>
+    </div>
+  </section>
 </BaseLayout>

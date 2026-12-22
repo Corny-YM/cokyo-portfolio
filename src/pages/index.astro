@@ -1,23 +1,66 @@
 ---
+import Marquee from '@/components/Marquee.astro';
 import ProjectBand from '@/components/ProjectBand.astro';
 import { site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/projects';
 
 const projects = await getProjects();
+// Dải chữ chạy: mọi công nghệ của các dự án, không trùng
+const technologies = [
+  ...new Set(projects.flatMap((project) => project.data.stack.flatMap((group) => group.items))),
+];
 ---
 
 <BaseLayout description={site.intro}>
-  <div class="mx-auto max-w-page px-5 pt-10 pb-14 md:px-8 md:pt-20 md:pb-24">
-    <p class="text-sm font-semibold tracking-wide text-brand uppercase">{site.title}</p>
-    <h1 class="mt-4 max-w-[14ch] text-hero font-bold tracking-tight">
-      {`${site.name} ${site.headline}`}
-    </h1>
-  </div>
+  <section class="relative isolate overflow-hidden">
+    <div aria-hidden="true" class="bg-dots pointer-events-none absolute inset-0 -z-10"></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-32 -right-24 -z-10 size-[26rem] animate-float rounded-full bg-brand/20 blur-3xl"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/2 -left-40 -z-10 size-[20rem] animate-float rounded-full bg-sage/10 blur-3xl [animation-delay:-3s]"
+    ></div>
 
-  <div id="projects">
+    <div class="mx-auto max-w-page px-5 pt-12 pb-14 md:px-8 md:pt-24 md:pb-20">
+      <div class="flex items-center gap-4">
+        <span class="monogram" aria-hidden="true">
+          {site.initials}
+        </span>
+        <p class="text-sm font-semibold tracking-wide uppercase">
+          <span class="block text-brand">{site.title}</span>
+          <span class="block text-sage">Selected work below</span>
+        </p>
+      </div>
+      <h1 class="mt-8 max-w-[15ch] text-hero font-bold tracking-tight">
+        {`${site.name} ${site.headline} `}
+        <span class="text-gradient">{site.accent}</span>
+      </h1>
+      <p class="mt-6 max-w-prose text-lg text-sage">{site.intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn bg-brand text-ink [--glow:var(--color-brand)]" href="#projects">
+          See the projects{' '}
+          <span aria-hidden="true" class="btn-arrow">
+            ↓
+          </span>
+        </a>
+        <a class="btn border-2 border-sage/40 hover:border-brand" href={site.github}>
+          GitHub{' '}
+          <span aria-hidden="true" class="btn-arrow">
+            ↗
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <Marquee label="Technologies used in these projects" items={technologies} />
+  </section>
+
+  <div id="projects" class="scroll-mt-16">
     {projects.map((project, index) => (
-      <ProjectBand project={project} eager={index === 0} />
+      <ProjectBand project={project} index={index} eager={index === 0} />
     ))}
   </div>
 </BaseLayout>

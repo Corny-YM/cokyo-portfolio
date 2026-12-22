@@ -36,6 +36,20 @@ const navLink = 'link-underline inline-flex min-h-11 items-center';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Gắn .js để bật hiện dần khi cuộn. Preloader chỉ hiện lần đầu mỗi phiên
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        try {
+          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!calm && !sessionStorage.getItem('cokyo-seen')) {
+            root.classList.add('is-preloading');
+            sessionStorage.setItem('cokyo-seen', '1');
+          }
+        } catch {}
+      })();
+    </script>
     {preloadFonts.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
@@ -57,71 +71,105 @@ const navLink = 'link-underline inline-flex min-h-11 items-center';
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="flex min-h-dvh flex-col">
+    <div class="preloader" aria-hidden="true">
+      <Logo class="h-9 w-auto" />
+      <span class="preloader-line"></span>
+    </div>
+
     <a
       href="#main"
-      class="sr-only bg-brand text-ink focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:inline-flex focus:min-h-11 focus:items-center focus:px-4"
+      class="sr-only bg-brand text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:px-4"
     >
       Skip to content
     </a>
 
-    <header class="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-5 py-4 md:px-8">
-      <a
-        href="/"
-        class="inline-flex min-h-11 items-center text-brand"
-        aria-label={`${site.name}, home`}
-      >
-        <Logo class="h-7 w-auto" aria-hidden="true" />
-      </a>
-      <nav aria-label="Main">
-        <ul class="flex items-center gap-4 text-sm font-semibold md:gap-7">
-          <li class="hidden md:block">
-            <a class={navLink} href="/#projects">
-              Projects
-            </a>
-          </li>
-          <li class="hidden md:block">
-            <a class={navLink} href="#about">
-              About
-            </a>
-          </li>
-          <li>
-            <a class={navLink} href={`mailto:${site.email}`}>
-              Email
-            </a>
-          </li>
-        </ul>
-      </nav>
+    <header class="sticky top-0 z-40 border-b border-sage/10 bg-ink/80 backdrop-blur-md">
+      <div class="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-5 py-3 md:px-8">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center text-brand transition-transform duration-300 hover:-rotate-3"
+          aria-label={`${site.name}, home`}
+        >
+          <Logo class="h-7 w-auto" aria-hidden="true" />
+        </a>
+        <nav aria-label="Main">
+          <ul class="flex items-center gap-4 text-sm font-semibold md:gap-7">
+            <li class="hidden md:block">
+              <a class={navLink} href="/#projects">
+                Projects
+              </a>
+            </li>
+            <li class="hidden md:block">
+              <a class={navLink} href="#contact">
+                Contact
+              </a>
+            </li>
+            <li>
+              <a
+                class="btn bg-brand px-4 text-ink [--glow:var(--color-brand)]"
+                href={`mailto:${site.email}`}
+              >
+                Email me
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main id="main" class="flex-1">
       <slot />
     </main>
 
-    <footer id="about" class="mx-auto w-full max-w-page px-5 pt-16 pb-10 md:px-8 md:pt-24">
-      <h2 class="text-3xl font-semibold">About</h2>
-      <p class="mt-4 max-w-prose text-sage">{site.intro}</p>
-      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-semibold text-brand">
-        <li>
-          <a class={navLink} href={`mailto:${site.email}`}>
-            Email
-          </a>
-        </li>
-        <li>
-          <a class={navLink} href={site.github}>
-            GitHub
-          </a>
-        </li>
-        {site.cvUrl && (
+    <footer id="contact" class="relative isolate scroll-mt-20 overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-40 left-1/2 -z-10 size-[30rem] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl"
+      ></div>
+      <div class="mx-auto w-full max-w-page px-5 pt-20 pb-10 md:px-8 md:pt-28" data-reveal>
+        <p class="text-sm font-semibold tracking-wide text-brand uppercase">Contact</p>
+        <h2 class="mt-4 max-w-[16ch] text-[clamp(2.25rem,6vw,4rem)] font-bold tracking-tight">
+          Have something to build? Let’s talk.
+        </h2>
+        <a
+          href={`mailto:${site.email}`}
+          class="link-underline mt-8 inline-flex min-h-11 items-center font-display text-[clamp(1.25rem,4vw,2rem)] font-semibold break-all text-brand"
+        >
+          {site.email}
+        </a>
+        <ul class="mt-6 flex flex-wrap gap-3">
           <li>
-            <a class={navLink} href={site.cvUrl}>
-              CV
+            <a class="btn border-2 border-sage/40 hover:border-brand" href={site.github}>
+              GitHub{' '}
+              <span aria-hidden="true" class="btn-arrow">
+                ↗
+              </span>
             </a>
           </li>
-        )}
-      </ul>
-      <p class="mt-10 text-sm text-sage">
-        © {year} {site.name}
-      </p>
+          {site.cvUrl && (
+            <li>
+              <a class="btn border-2 border-sage/40 hover:border-brand" href={site.cvUrl}>
+                CV{' '}
+                <span aria-hidden="true" class="btn-arrow">
+                  ↗
+                </span>
+              </a>
+            </li>
+          )}
+        </ul>
+        <p class="mt-16 flex flex-wrap justify-between gap-2 border-t border-sage/15 pt-6 text-sm text-sage">
+          <span>
+            © {year} {site.name}
+          </span>
+          <span>Built with Astro and Tailwind CSS</span>
+        </p>
+      </div>
     </footer>
+
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <script>
+      import '@/scripts/effects';
+    </script>
   </body>
 </html>

@@ -15,6 +15,22 @@
 
   --container-page: 1120px;
   --container-prose: 68ch;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translate3d(0, -18px, 0) scale(1.04);
+    }
+  }
 }
 
 @layer base {
@@ -24,6 +40,7 @@
     font-family: var(--font-body);
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -39,6 +56,11 @@
     text-wrap: balance;
   }
 
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-ink);
+  }
+
   /* Focus luôn nhìn thấy. Trong dải màu thì viền theo màu chữ của dải */
   :focus-visible {
     outline: 3px solid var(--color-brand);
@@ -49,26 +71,138 @@
   [data-band] :focus-visible {
     outline-color: currentColor;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
-  /* Chuyển động duy nhất của trang: gạch chân khi trỏ vào link */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-position: 0 100%;
     background-repeat: no-repeat;
     background-size: 0 1px;
-    transition: background-size 200ms ease-out;
+    transition: background-size 250ms ease-out;
   }
 
   .link-underline:hover {
     background-size: 100% 1px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .link-underline {
-      transition: none;
-    }
+  /* Nút: nâng lên và mũi tên trượt khi trỏ vào */
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding-inline: 1.25rem;
+    font-weight: 600;
+    transition:
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out,
+      background-color 200ms ease-out;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -14px var(--glow, currentColor);
+  }
+
+  .btn-arrow {
+    transition: transform 200ms ease-out;
+  }
+
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Nền chấm mờ dần ở trang chủ */
+  .bg-dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-sage) 22%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 80%);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--color-brand) 10%, var(--color-mist) 90%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Chữ lồng thay ảnh chân dung, viền xoay chậm */
+  .monogram {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-brand);
+  }
+
+  .monogram::before,
+  .monogram::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: inherit;
+  }
+
+  .monogram::before {
+    inset: 0;
+    background: conic-gradient(
+      var(--color-brand),
+      transparent 35%,
+      var(--color-sage) 65%,
+      var(--color-brand)
+    );
+    animation: var(--animate-spin-slow);
+  }
+
+  .monogram::after {
+    inset: 2px;
+    background: var(--color-ink);
+  }
+
+  /* Ánh sáng và số thứ tự trong dải màu, theo màu chữ của dải */
+  .band-shine {
+    background:
+      radial-gradient(
+        55% 75% at 88% 12%,
+        color-mix(in oklab, var(--band-fg) 12%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 60% at 0% 100%,
+        color-mix(in oklab, var(--band-fg) 7%, transparent),
+        transparent 70%
+      );
+  }
+
+  .band-number {
+    color: transparent;
+    -webkit-text-stroke: 2.5px currentColor;
+    opacity: 0.3;
   }
 
   /* Phần Markdown của trang dự án */
@@ -108,6 +242,121 @@
     max-width: 360px;
     height: auto;
     margin-top: 2em;
-    border-radius: 1.25rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 30px 60px -30px var(--color-brand);
+    transition: transform 400ms ease-out;
+  }
+
+  .prose img:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+/* Hiện dần khi cuộn: chỉ khi có JS (lớp .js do script trong <head> gắn) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Con trỏ tuỳ chỉnh: ẩn cho tới khi chuột di chuyển */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--color-mist);
+  transition: opacity 200ms;
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1.5px solid var(--color-mist);
+  transition:
+    opacity 200ms,
+    width 250ms,
+    height 250ms,
+    margin 250ms,
+    background-color 250ms;
+}
+
+.has-cursor .cursor-dot,
+.has-cursor .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: color-mix(in oklab, var(--color-mist) 25%, transparent);
+}
+
+/* Preloader: chỉ hiện khi script trong <head> gắn .is-preloading, tự tắt bằng CSS */
+.preloader {
+  display: none;
+}
+
+.is-preloading .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: var(--color-ink);
+  color: var(--color-brand);
+  animation: preloader-out 300ms ease-in 650ms forwards;
+}
+
+.preloader-line {
+  width: 10rem;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-sage) 30%, transparent);
+}
+
+.preloader-line::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--color-brand);
+  transform-origin: left;
+  animation: preloader-fill 650ms ease-out forwards;
+}
+
+@keyframes preloader-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes preloader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
