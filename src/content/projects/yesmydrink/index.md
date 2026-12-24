@@ -11,6 +11,9 @@ links:
 stack:
   - { group: Frontend, items: [Next.js] }
   - { group: Backend, items: [Laravel, Elasticsearch] }
+cover:
+  src: ./cover.webp
+  alt: YesMyDrink wine collection page with a filter, sorting and two bottles of wine
 ---
 
 A full e-commerce site for wine and premium drinks, built by a team at my previous company.
